@@ -8,8 +8,7 @@ import json
 import sys
 import os
 
-# Add the project root directory to the Python path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from conf import LOGGING_CONFIG
 from database import DBHandler
 # LOG configuration
@@ -20,7 +19,7 @@ logger = logging.getLogger("my_logger")
 
 logger.info('use the settings inside conf folder')
 
-__slots__= ["to_numpy", "load_csv_to_db"]
+__slots__= ["to_numpy", "load_csv_to_db", "load_csv_to_row_list", "load_csv_to_vec_list"]
 
 # self hotst LLM server for OPENAI API compatible.
 __URL__ = "http://127.0.0.1:1234/v1/embeddings"
@@ -50,12 +49,50 @@ def to_numpy(text):
             logger.error("Bad Request. Server returned non - JSON error response.")
     else:
         logger.error("Request failed with status code {response.status_code}")
-    print(data)
+    # print(data)
     return None
+
+def load_csv_to_vec_list(csv_path):
+    """
+    read csv line by line (skip header) and gets semantic vector from LLM service line by line (for inference).
+    Returns:
+        vec_list: a list of numpy array. each array is the semantic vector of the text.
+    """
+    vec_list = []
+    with open(csv_path, 'r', encoding='utf-8') as file:
+        reader = csv.reader(file)
+        i  = 0
+        for row in reader:
+            if i == 0:
+                i+=1
+                continue # skip header
+            row_id = int(row[0])
+            user_id = int(row[1])
+            text = row[3]
+            text = text.strip('["')
+            text = text.strip('"]')
+            pattern = r'", "'
+            text = re.sub(pattern, ' ', text)
+            emb = None
+            try:
+                emb = to_numpy(text)
+            except Exception as e:
+                logger.error(f"row_id = {row_id}", e )
+                continue;
+            if emb is None:
+                logger.error(f"row_id = {row_id} emb is None")
+                continue
+            vec_list.append(emb)
+            i += 1
+            if i % 10 == 0:
+                logger.info("processed %d rows", i)
+    assert(len(vec_list) == i - 1, "the number of vectors is wrong")
+    return vec_list
+
 
 def load_csv_to_row_list(csv_path):
     """
-    load csv file to row list to insert into postgres database.
+    load csv file to row list, only for training.
     """
     row_list = []
     with open(csv_path, 'r', encoding='utf-8') as file:
@@ -64,7 +101,7 @@ def load_csv_to_row_list(csv_path):
         for row in reader:
             if i == 0:
                 i+=1
-                continue
+                continue # skip header
             row_id = int(row[0])
             user_id = int(row[1])
             # skip 
