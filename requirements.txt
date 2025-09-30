@@ -36,7 +36,7 @@ opt_einsum==3.4.0
 optree==0.13.1
 packaging==24.2
 pillow==11.1.0
-protobuf==5.29.2
+protobuf==5.29.5
 psycopg2-binary==2.9.10
 pydantic==2.11.7
 pydantic_core==2.33.2
