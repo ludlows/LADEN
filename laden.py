@@ -32,7 +32,7 @@ def inference(moe1, moe2, csv_path, K=0.09):
         pred_label_list: a list of labels. each label ranges from 0 to 3
     """
     vec_list = load_csv_to_vec_list(csv_path)
-    logger.info(f"total {len(row_list)} rows in {csv_path}")
+    logger.info(f"total {len(vec_list)} rows in {csv_path}")
     pred_label_list = []
     with torch.no_grad():
         for vec in vec_list:
@@ -42,12 +42,12 @@ def inference(moe1, moe2, csv_path, K=0.09):
             moe2_out = moe2(X_tensor)
             _, test_preds_moe1 = torch.max(moe1_out.data, 1)
             _, test_preds_moe2 = torch.max(moe2_out.data, 1)
-            label_moe1 = test_preds_moe1.cpu().numpy()[i];
+            label_moe1 = test_preds_moe1.cpu().numpy()[0];
             if label_moe1 == 1:
                 pred_label_list.append(1)
                 continue
-            label_moe2 = test_preds_moe2.cpu().numpy()[i];
-            probs64 = torch.softmax(moe2_out, dim=1).numpy()[i]
+            label_moe2 = test_preds_moe2.cpu().numpy()[0];
+            probs64 = torch.softmax(moe2_out, dim=1).numpy()[0]
             if label_moe2 == 0:
                 pred_label_list.append(0)
             elif probs64[1] > probs64[2] and  probs64[1] - probs64[2] > K: 
