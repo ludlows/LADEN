@@ -22,7 +22,7 @@ jiter==0.10.0
 joblib==1.5.2
 keras==3.7.0
 libclang==18.1.1
-Markdown==3.7
+Markdown==3.8.1
 markdown-it-py==3.0.0
 MarkupSafe==3.0.2
 mdurl==0.1.2
