@@ -1,4 +1,16 @@
-# bigdata2025challenge
+# LADEN: A LLM-AideD ENsemble Model for Suicide Risk Prediction
+```
+@inproceedings{wang2025laden,
+  title={LADEN: A LLM-AideD ENsemble Model for Suicide Risk Prediction},
+  author={Wang, Miao},
+  booktitle={2025 IEEE International Conference on Big Data (BigData)},
+  pages={8175--8180},
+  year={2025},
+  organization={IEEE},
+  keywords={suicide risk;large language model;imbalanced classification;embedding vector;semantic information;mental health;vector database},
+  doi={10.1109/BigData66926.2025.11400928}
+}
+```
 
 ## software requirements
     Python 3.11.9
