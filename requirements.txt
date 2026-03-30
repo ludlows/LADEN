@@ -40,7 +40,7 @@ protobuf==5.29.2
 psycopg2-binary==2.9.10
 pydantic==2.11.7
 pydantic_core==2.33.2
-Pygments==2.18.0
+Pygments==2.20.0
 requests==2.32.3
 rich==13.9.4
 scikit-learn==1.7.1
