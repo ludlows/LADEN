@@ -55,7 +55,7 @@ tensorflow-io-gcs-filesystem==0.31.0
 tensorflow_intel==2.18.0
 termcolor==2.5.0
 threadpoolctl==3.6.0
-torch==2.5.1
+torch==2.12.0
 torchaudio==2.5.1
 torchvision==0.20.1
 tqdm==4.67.1
